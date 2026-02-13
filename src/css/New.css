@@ -1,0 +1,227 @@
+.form {
+    background-color: var(--bg);
+
+    /* max-height: 450px;
+    height: 90vh; */
+    max-width: 600px;
+    width: 90vw;
+
+    border-radius: 3vh;
+    box-shadow: var(--shadow-l);
+
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    padding: max(40px, 3vw);
+    padding-bottom: max(30px, 2vw);
+}
+
+.form * {
+    outline: none;
+    border: none;
+}
+
+.form input[type="text"] {
+    position: relative;
+    width: 100%;
+    margin-bottom: 12px;
+    height: 50px;
+    
+    background-color: var(--bg-light);
+    box-shadow: var(--shadow-m);
+    border-radius: 10px;
+
+    padding: 10px 20px;
+    font: var(--p);
+    color: var(--text);
+}
+
+.form .cut-config {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    aspect-ratio: 5;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+.form .cut-config button {
+    height: 100%;
+    aspect-ratio: 1;
+    background-color: var(--bg-light);
+    box-shadow: var(--shadow-l);
+    border-radius: 1.5vh;
+    padding: 0;
+}
+
+.form .cut-config button:hover {
+    background-color: var(--bg-xlight);
+}
+
+.form .cut-config button.play {
+    grid-area: 1 / 1 / 2 / 2; 
+}
+
+.form .cut-config button.upload {
+    grid-area: 2 / 1 / 3 / 2;
+}
+
+.form .cut {
+    position: relative;
+    grid-area: 1 / 2 / 3 / 10;
+    background-color: var(--bg-light);
+
+    box-shadow: var(--shadow-l);
+    border-radius: 2vh;
+    display: flex;
+    align-items: center;
+}
+
+.form .cut span.wait-file {
+    font: var(--p);
+    color: var(--text-muted);
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.form span.title {
+    color: var(--text);
+    font: var(--h2);
+}
+
+.form .button-container button {
+    width: 100%;
+    height: 50px;
+    border-radius: 10px;
+    font: var(--h4);
+    box-shadow: var(--shadow-l);
+    transition: var(--transition);
+}
+
+.form .button-container button{
+    background-color: var(--text-muted);
+}
+
+.form .button-container button div {
+    height: 50%;
+}
+
+
+.form .button-container button:hover{
+    background-color: var(--text);
+}
+
+.form .button-container {
+    margin-top: 20px;
+    gap: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content:space-between;
+}
+
+.cut .playing-bar {
+    position: absolute;
+    height: 80%;
+    top:50%;
+    transform: translate(-4px, -50%);
+    width: 8px;
+    border-radius: 4px;
+    background: var(--gradient);
+    left: 0;
+}
+
+.cut-input-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content:space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.cut-input-container span {
+    font: var(--s);
+    color: var(--text-muted);
+}
+
+.cut span.track-time {
+    font: var(--s);
+    color: var(--text-muted);
+    line-height: 1rem;
+    position: absolute;
+    top: 8px;
+    left: 12px;
+
+    padding: 6px;
+    border-radius: 5px;
+    background-color: var(--bg);
+    box-shadow: var(--shadow-s);
+}
+
+@keyframes playing-bar-move {
+    0% {
+        left: 5%;
+        opacity: 1;
+    }
+    99% {
+        opacity: 1;
+    }
+    100% {
+        left: 95%;
+        opacity: 0;
+    }
+}
+
+.form span.volume {
+    font: var(--s);
+    color: var(--text-muted);
+}
+
+.form input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+.form input[type="range"]::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, 
+                    var(--primary) var(--volume, 100%), 
+                    var(--bg-xlight) var(--volume, 100%));
+    border-radius: 5px;
+    box-shadow: var(--shadow-m);
+    height: 10px;
+}
+
+
+.form input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--text);
+    margin-top: -4px;
+    transition: 1s;
+}
+
+.form input[type="range"]::-webkit-slider-thumb:hover {
+    background-color: var(--text-muted);
+}
+
+.form span.response {
+    display: block;
+    font: var(--s);
+    color: var(--text);
+
+    margin-top: 20px;
+    text-align: center;
+}

@@ -1,0 +1,17 @@
+{
+    "identifier": "fs-capability",
+    "description": "Allow file access to home directory",
+    "local": true,
+    "windows": ["main"],
+    "permissions": [
+        "fs:allow-resource-read-recursive",
+        "fs:allow-read-file",
+        {
+            "identifier": "fs:scope",
+            "allow": [
+                "/**/*"
+            ],
+            "deny": []
+        }
+    ]
+}
