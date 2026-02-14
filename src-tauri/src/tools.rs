@@ -1,6 +1,10 @@
-use std::{path::PathBuf, process::{Command}};
+use std::{path::PathBuf, process::{Command, Stdio}};
+use std::os::windows::process::CommandExt;
+
 use tauri::Manager;
 use serde::{Deserialize, Serialize};
+
+const CREATE_NO_WINDOW: u32 = 0x08000000;
 
 #[derive(Serialize, Deserialize)]
 pub struct SoundJson {
@@ -25,6 +29,7 @@ pub fn audio_to_mp3(
     
     let output_file = file_name.replace(ext, "wav");
     let status = Command::new(ffmpeg_path)
+        .creation_flags(CREATE_NO_WINDOW)
         .current_dir(temp_dir)
         .args([
             "-y",
@@ -34,6 +39,8 @@ pub fn audio_to_mp3(
             "-ac", "2",
             output_file.as_str(),
         ])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
         .status()
         .map_err(|e| e.to_string())?;
 
@@ -58,6 +65,7 @@ pub fn video_to_mp3(
 
     let output_file = file_name.replace(ext, "wav");
     let status = Command::new(ffmpeg_path)
+        .creation_flags(CREATE_NO_WINDOW)
         .current_dir(temp_dir)
         .args([
             "-y",
@@ -68,6 +76,8 @@ pub fn video_to_mp3(
             "-ac", "2",
             output_file.as_str()
         ])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
         .status()
         .map_err(|e| format!("Error ejecutando ffmpeg: {:?}", e))?;
    
@@ -91,6 +101,7 @@ pub fn cut_wav(
 
     let output_file = format!("_{file}");
     let status = Command::new(ffmpeg_path)
+        .creation_flags(CREATE_NO_WINDOW)
         .current_dir(temp_dir)
         .args([
             "-y",
@@ -98,7 +109,9 @@ pub fn cut_wav(
             "-ss", format!("{start}").as_str(),
             "-to", format!("{end}").as_str(),
             &output_file
-        ])
+        ])        
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
         .status()
         .map_err(|e| format!("Error ejecutando ffmpeg: {:?}", e))?;
    
