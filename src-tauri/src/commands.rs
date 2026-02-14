@@ -1,8 +1,9 @@
 use std::{fs, io::Write};
 use audrey::Reader;
-use tauri::{Manager};
+use tauri::{Manager, State};
 
 use crate::tools::{self, SoundJson};
+use crate::audio_manager::AudioManager;
 
 #[tauri::command]
 pub fn copy_file_to_temp(app: tauri::AppHandle, src: String, file_name: String) -> Result<String, String> {
@@ -189,4 +190,31 @@ pub fn get_sounds(app: tauri::AppHandle) -> Result<Vec<SoundJson>, String> {
     }
 
     return Ok(manifest_v);
+}
+
+#[tauri::command]
+pub fn play_audio(
+        app: tauri::AppHandle,
+        manager: State<'_, AudioManager>,
+        sound_dir: String,
+        volume: f32
+    ) -> Result<(), String> {
+
+    let sound_dir = app
+        .path()
+        .resource_dir()
+        .map_err(|e| format!("Error obteniendo resource dir: {:?}", e))?
+        .join("sounds")
+        .join(sound_dir);
+
+    let status = manager.play(sound_dir, volume);
+
+    return status;
+}
+
+#[tauri::command]
+pub fn stop_audio(manager: State<'_, AudioManager>) -> Result<(), String> {
+    manager.stop();
+
+    return Ok(());
 }

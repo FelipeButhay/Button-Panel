@@ -6,7 +6,7 @@ import { Howl } from "howler";
 import { resourceDir } from "@tauri-apps/api/path";
 import { readFile } from "@tauri-apps/plugin-fs";
 
-function Cell({ imgSrc, title, soundSrc, volume, soundRef }) {
+function Cell({ imgSrc, title, soundSrc, volume }) {
 	const [newImgSrc, setNewImgSrc] = useState(undefined);
 
 	useEffect(() => {
@@ -24,22 +24,8 @@ function Cell({ imgSrc, title, soundSrc, volume, soundRef }) {
 	}, []);
 
 	async function playSound() {
-		const data = await readFile(soundSrc);
-
-		const blob = new Blob([data], { type: 'audio/wav' });
-		const soundUrl = URL.createObjectURL(blob);
-
-		if (soundRef.current != undefined && soundRef.current.playing()) {
-			soundRef.current.stop();
-		}
-
-		soundRef.current = await new Howl({
-			src: [soundUrl],
-            html5: true,
-            volume: volume * volume * volume,
-		});
-
-		soundRef.current.play();
+		await invoke("stop_audio");
+		await invoke("play_audio", { soundDir: soundSrc, volume: Math.pow(volume, 3)});
 	}
 
 	return (
@@ -52,7 +38,6 @@ function Cell({ imgSrc, title, soundSrc, volume, soundRef }) {
 
 export default function Panel({toNew}) {
 	const [cells, setCells] = useState([])
-	const sound = useRef(undefined);
 
 	useEffect(() => {
 		RefreshButtons();
@@ -85,7 +70,6 @@ export default function Panel({toNew}) {
 								title   ={c["title"]}
 								soundSrc={c["sound_file"]}
 								volume  ={c["volume"]}
-								soundRef={sound}
 							/>
 						)
 					})
@@ -99,9 +83,7 @@ export default function Panel({toNew}) {
 								d="M -10 -20 L -20 -30 L -10 -40"/>
 						</svg>
 					</button>
-					<button onClick={() => {
-						if (sound.current != undefined) sound.current.stop()
-					}}>
+					<button onClick={() => invoke("stop_audio")}>
 						<svg viewBox="-50 -50 100 100" transform="scale(.8)">
 							<path strokeLinecap="round" stroke="var(--text)" fill="transparent" strokeWidth="5" 
 								d="M -28 -28 L 28 -28 L 28 28 L -28 28 Z "/>

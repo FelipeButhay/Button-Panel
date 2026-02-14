@@ -1,7 +1,7 @@
 use std::{path::PathBuf, process::{Command, Stdio}};
 use std::os::windows::process::CommandExt;
 
-use tauri::Manager;
+use tauri::{Manager};
 use serde::{Deserialize, Serialize};
 
 const CREATE_NO_WINDOW: u32 = 0x08000000;
